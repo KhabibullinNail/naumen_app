@@ -1,0 +1,7 @@
+<app-users-filter (filterChange)="onFilterChange($event)"></app-users-filter>
+<ng-container *ngIf="!store.loading(); else loading">
+    <app-users-list [users]="filteredUsers()" />
+</ng-container>
+<ng-template #loading>
+  <div class="loading">Загрузка пользователей...</div>
+</ng-template>

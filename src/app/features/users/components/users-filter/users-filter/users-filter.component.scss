@@ -1,0 +1,11 @@
+.filter {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+
+  &__field {
+    width: 250px;
+  }
+}

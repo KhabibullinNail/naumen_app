@@ -1,0 +1,19 @@
+<div class="filter">
+  <mat-form-field appearance="outline" class="filter__field">
+    <mat-label>Search...</mat-label>
+    <input
+      matInput
+      type="text"
+      [value]="filter().search"
+      (input)="onSearchChange($any($event.target).value)"
+    />
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filter__field">
+    <mat-label>Status</mat-label>
+    <mat-select [value]="filter().status" (selectionChange)="onStatusChange($event.value)">
+      <mat-option value="all">All</mat-option>
+      <mat-option value="active">Active</mat-option>
+      <mat-option value="inactive">Inactive</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

@@ -1,0 +1,20 @@
+<div class="user-card" (click)="openDialog()">
+  <div class="avatar">
+    <img
+      [src]="user()?.avatar?.length ? user()!.avatar[0].url : assets.UserAvatarPlaceholder"
+      (error)="onImageError($event)"
+      alt="Avatar"
+      width="150"
+    />
+  </div>
+  <p><strong>{{ user()?.firstName }} {{ user()?.lastName }}</strong></p>
+  <p>ID: {{ user()?.id }}</p>
+  <p>{{ user()?.email }}</p>
+  <p>
+    Status:
+    <span [ngStyle]="{ color: user()?.status ? 'black' : 'gray' }">
+      {{ user()?.status ? 'Active' : 'Inactive' }}
+    </span>
+  </p>
+</div>
+
