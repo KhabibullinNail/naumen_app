@@ -1,7 +1,17 @@
 <app-users-filter (filterChange)="onFilterChange($event)"></app-users-filter>
 <ng-container *ngIf="!store.loading(); else loading">
-    <app-users-list [users]="filteredUsers()" />
+  <app-users-list [users]="filteredUsers()" />
 </ng-container>
 <ng-template #loading>
-  <div class="loading">Загрузка пользователей...</div>
+  <div
+    class="loading"
+    role="alert"
+    aria-busy="true"
+  >
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="50"
+      color="primary"
+    ></mat-progress-spinner>
+  </div>
 </ng-template>

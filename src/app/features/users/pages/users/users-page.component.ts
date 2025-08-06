@@ -3,11 +3,12 @@ import { UsersListComponent } from '../../components/users-list/users-list/users
 import { UsersFilterComponent } from '../../components/users-filter/users-filter/users-filter.component';
 import { UsersStore } from '../../state/users.store';
 import { NgIf } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-users-page',
   standalone: true,
-  imports: [ UsersListComponent, UsersFilterComponent, NgIf ],
+  imports: [ UsersListComponent, UsersFilterComponent, NgIf, MatProgressSpinnerModule ],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss'
 })
