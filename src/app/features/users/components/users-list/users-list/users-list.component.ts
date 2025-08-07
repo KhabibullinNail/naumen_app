@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { UserCardComponent } from '../../user-card/user-card/user-card.component';
 import { User } from '../../../models/users.interface';
 import { NgFor } from '@angular/common';
@@ -8,8 +8,9 @@ import { NgFor } from '@angular/common';
   standalone: true,
   imports: [ UserCardComponent, NgFor ],
   templateUrl: './users-list.component.html',
-  styleUrl: './users-list.component.scss'
+  styleUrls: ['./users-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UsersListComponent {
-  users = input<User[]>();
+  readonly users = input<User[]>();
 }

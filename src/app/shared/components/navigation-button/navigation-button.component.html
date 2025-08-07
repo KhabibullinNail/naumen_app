@@ -1,3 +1,8 @@
-<button class="nav-btn" mat-raised-button color="primary" (click)="togglePage()">
-   {{ isOnUsersPage ? pathLabels[MainPath.Root] : pathLabels[MainPath.Users] }}
+<button
+  class="nav-btn"
+  mat-raised-button
+  color="primary"
+  (click)="togglePage()"
+>
+  {{ pathLabels[isOnUsersPage() ? MainPath.Root : MainPath.Users] }}
 </button>

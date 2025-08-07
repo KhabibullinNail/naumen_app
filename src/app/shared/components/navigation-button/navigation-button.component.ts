@@ -1,44 +1,52 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { CommonModule } from '@angular/common';
-import { filter } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MainPath } from '../../../core/enums/main-path.enum';
 
 @Component({
   selector: 'app-navigation-button',
   standalone: true,
-  imports: [
-    MatButtonModule, 
-    CommonModule
-  ],
+  imports: [MatButtonModule],
   templateUrl: './navigation-button.component.html',
-  styleUrl: './navigation-button.component.scss'
+  styleUrl: './navigation-button.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavigationButtonComponent {
-   MainPath = MainPath;
-   
-   isOnUsersPage = false;
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
-   pathLabels = {
+  readonly MainPath = MainPath;
+
+  private readonly currentUrl = signal<string>('');
+
+  ngOnInit(): void {
+    this.listenToRouterEvents();
+  }
+
+  private listenToRouterEvents(): void {
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((event: NavigationEnd) => {
+        this.currentUrl.set(event.urlAfterRedirects.replace(/^\//, ''));
+      });
+  }
+
+  readonly isOnUsersPage = computed(() =>
+    this.currentUrl().startsWith(MainPath.Users)
+  );
+
+  readonly pathLabels = {
     [MainPath.Root]: 'Go To The Main Page',
     [MainPath.Users]: 'Go To The Users Page',
   };
 
-  constructor(private router: Router) {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-      const currentPath = event.urlAfterRedirects.replace(/^\//, '');
-      this.isOnUsersPage = currentPath.startsWith(MainPath.Users);
-    });
-  }
-
   togglePage() {
-    if (this.isOnUsersPage) {
-      this.router.navigate([`/${MainPath.Root}`]);
-    } else {
-      this.router.navigate([`/${MainPath.Users}`]);
-    }
+    const targetPath = this.isOnUsersPage() ? MainPath.Root : MainPath.Users;
+    this.router.navigate([`/${targetPath}`]);
   }
 }

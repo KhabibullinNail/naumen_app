@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent } from '@angular/material/dialog';
+import { UserDialogData } from '../../../models/user-dialog.interface';
 
 @Component({
   selector: 'app-user-dialog',
@@ -12,9 +13,10 @@ import { MatDialogRef, MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDia
     MatDialogClose
 ],
   templateUrl: './user-dialog.component.html',
-  styleUrl: './user-dialog.component.scss'
+  styleUrls: ['./user-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserDialogComponent {
   readonly dialogRef = inject(MatDialogRef<UserDialogComponent>);
-  readonly data = inject<{email: string}>(MAT_DIALOG_DATA);
+  readonly data = inject<UserDialogData>(MAT_DIALOG_DATA);
 }
